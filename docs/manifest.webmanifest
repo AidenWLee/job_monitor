@@ -1,0 +1,9 @@
+{
+  "name": "내 채용 모니터링 보드",
+  "short_name": "채용보드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "lang": "ko"
+}

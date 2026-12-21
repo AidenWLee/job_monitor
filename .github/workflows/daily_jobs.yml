@@ -1,0 +1,62 @@
+name: Daily Job Monitor & Dashboard
+
+on:
+  schedule:
+    # 매일 KST 07:00 = UTC 22:00 (전일)
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily job collection and classification
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          MAIL_QUEUE_URL: ${{ secrets.MAIL_QUEUE_URL }}
+          MAIL_QUEUE_GITHUB_TOKEN: ${{ secrets.MAIL_QUEUE_GITHUB_TOKEN }}
+          NAVER_IMAP_ENABLED: ${{ vars.NAVER_IMAP_ENABLED || 'false' }}
+          NAVER_ACCOUNT: ${{ secrets.NAVER_ACCOUNT }}
+          NAVER_APP_PASSWORD: ${{ secrets.NAVER_APP_PASSWORD }}
+          GMAIL_DIRECT_ENABLED: ${{ vars.GMAIL_DIRECT_ENABLED || 'false' }}
+          GMAIL_ACCOUNT: ${{ secrets.GMAIL_ACCOUNT }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          WANTED_ENABLED: "true"
+          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
+          JOBALIO_ENABLED: "true"
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+          VERIFY_LINKS: "true"
+          EXPORT_OBSIDIAN: "false"
+        run: python -m job_monitor.runner daily
+
+      - name: Commit updated data and GitHub Pages dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(jobs): daily update $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')"
+            git push
+          else
+            echo "No changes to commit."
+          fi

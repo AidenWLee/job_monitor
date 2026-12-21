@@ -1,0 +1,49 @@
+name: Company Research CLI
+
+on:
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "조사할 기업명 (공고 ID만 넣으면 비워도 됨)"
+        required: false
+        default: ""
+      job_id:
+        description: "data/jobs.json의 공고 ID (선택)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run company research
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          python scripts/research_company.py --company "${{ inputs.company }}" --job-id "${{ inputs.job_id }}"
+
+      - name: Commit updated company report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/companies.json docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(research): update company report"
+            git push
+          fi

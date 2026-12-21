@@ -1,0 +1,38 @@
+{
+  "updated_at_kst": "2026-12-20 21:20 KST",
+  "entries": {
+    "job_3758b79beee9": {
+      "job_id": "job_3758b79beee9",
+      "fingerprint": "3758b79beee9",
+      "company": "Meet Life Sciences",
+      "title": "Associate Director, Medical Affairs",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-20",
+      "applied_at": ""
+    },
+    "job_85d6703e85e9": {
+      "job_id": "job_85d6703e85e9",
+      "fingerprint": "85d6703e85e9",
+      "company": "인크루트 (우수바이오의약품기업 채용)",
+      "title": "배양·정제·ADC 공정개발 전문가",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-20",
+      "applied_at": ""
+    },
+    "job_54053419b413": {
+      "job_id": "job_54053419b413",
+      "fingerprint": "54053419b413",
+      "company": "케이원파트너스컴퍼니",
+      "title": "제약,바이오 임상부문(CRA,CRM,PM,BD,SSU,STAT,DM,MW,QA)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-20",
+      "applied_at": ""
+    }
+  }
+}
