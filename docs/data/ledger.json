@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-20 21:20 KST",
+  "updated_at_kst": "2026-12-22 12:09 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -32,6 +32,17 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-20",
+      "applied_at": ""
+    },
+    "job_3949fbee66b1": {
+      "job_id": "job_3949fbee66b1",
+      "fingerprint": "3949fbee66b1",
+      "company": "차바이오텍",
+      "title": "[차바이오텍] IT사업본부 정보보안 시스템엔지니어 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-22",
       "applied_at": ""
     }
   }
