@@ -3,7 +3,7 @@ name: Daily Job Monitor & Dashboard
 on:
   schedule:
     # 매일 KST 07:00 = UTC 22:00 (전일)
-    - cron: "0 22 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
 
 permissions:
