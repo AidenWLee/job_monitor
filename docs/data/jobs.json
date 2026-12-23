@@ -1,11 +1,11 @@
 {
-  "updated_at_kst": "2026-12-22 12:09 KST",
+  "updated_at_kst": "2026-12-23 11:00 KST",
   "stats": {
     "active_total": 101,
     "new_today": 0,
     "new_discovered": 0,
     "merged_duplicates": 0,
-    "auto_expired": 1,
+    "auto_expired": 0,
     "suppressed_passed_or_closed": 0
   },
   "jobs": [
