@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-23 11:00 KST",
+  "updated_at_kst": "2026-12-23 14:21 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -43,6 +43,39 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-22",
+      "applied_at": ""
+    },
+    "job_2028ac72c940": {
+      "job_id": "job_2028ac72c940",
+      "fingerprint": "2028ac72c940",
+      "company": "삼성문화재단",
+      "title": "경력사원 채용(소장품관리)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-23",
+      "applied_at": ""
+    },
+    "job_458a7dd91ad5": {
+      "job_id": "job_458a7dd91ad5",
+      "fingerprint": "458a7dd91ad5",
+      "company": "H2Fit",
+      "title": "Installation Lead Strength and Conditioning Coach",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-23",
+      "applied_at": ""
+    },
+    "job_be75c34487c2": {
+      "job_id": "job_be75c34487c2",
+      "fingerprint": "be75c34487c2",
+      "company": "반석써치 (원청: 대기업 제약바이오)",
+      "title": "[산업안전관리] 대기업 제약바이오 (안동) 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-23",
       "applied_at": ""
     }
   }
