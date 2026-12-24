@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-23 14:21 KST",
+  "updated_at_kst": "2026-12-24 10:33 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -76,6 +76,39 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-23",
+      "applied_at": ""
+    },
+    "job_85efc7683746": {
+      "job_id": "job_85efc7683746",
+      "fingerprint": "85efc7683746",
+      "company": "삼성문화재단",
+      "title": "경력사원 채용(소장품관리 및 전시행정)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-24",
+      "applied_at": ""
+    },
+    "job_d35b42bb559e": {
+      "job_id": "job_d35b42bb559e",
+      "fingerprint": "d35b42bb559e",
+      "company": "LinkedIn",
+      "title": "H2Fit: Installation Lead Strength and Conditioning Coach",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-24",
+      "applied_at": ""
+    },
+    "job_f0ceefafbbfe": {
+      "job_id": "job_f0ceefafbbfe",
+      "fingerprint": "f0ceefafbbfe",
+      "company": "반석써치",
+      "title": "[산업안전관리]대기업제약바이오(안동) 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-24",
       "applied_at": ""
     }
   }
