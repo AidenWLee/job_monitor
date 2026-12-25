@@ -61,7 +61,13 @@ class JobItem:
     location: str = "미확인"
     employment_type: str = "정규직"
     is_contract: bool = False
+    position_level: str = "미기재"
     experience_req: str = "미확인"
+    salary_info: str = "회사내규/미기재"
+    estimated_salary_10y: str = "미확인"
+    estimated_salary_10y_min: int = 0  # 만원 단위 정수 (정렬용)
+    salary_confidence: str = "MISSING"  # VERIFIED | ESTIMATE | MISSING
+    salary_basis: str = ""
     deadline: str = "상시채용"  # YYYY-MM-DD | 상시채용 | 미확인
     first_seen_date: str = ""   # YYYY-MM-DD (KST)
     last_seen_date: str = ""    # YYYY-MM-DD (KST)
@@ -82,6 +88,7 @@ class JobItem:
     headhunter_firm: str = ""
     inferred_client: str = ""         # 추정 기업명 또는 "미특정(단서 부족)"
     inferred_evidence: str = ""
+    company_clues: str = ""           # 원문 하단 기업정보(주소/매출/규모 등) 요약
 
     # 링크 검증 결과
     link_verified: bool = False
@@ -132,6 +139,7 @@ class CompanyReport:
     expected_10y_salary: str         # 4) 경력 10년차 예상 연봉(범위·산정 근거)
     salary_confidence: ConfidenceLevel = "MISSING"
     position_memo: str = ""          # 5) 해당 포지션 관련 메모·주의점(최대 2줄)
+    expected_10y_min: int = 0        # 만원 단위 정수 (기업 보드 정렬용)
 
     def to_dict(self) -> dict:
         return asdict(self)

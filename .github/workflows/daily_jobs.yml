@@ -2,9 +2,14 @@ name: Daily Job Monitor & Dashboard
 
 on:
   schedule:
-    # 매일 KST 07:00 = UTC 22:00 (전일)
+    # 매일 KST 06:17 = UTC 21:17 (전일) — 정각 지연 완화
     - cron: "17 21 * * *"
   workflow_dispatch:
+    inputs:
+      force_reanalyze:
+        description: "기존 캐시 무시하고 전체 공고 원문 재분석 (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -47,7 +52,12 @@ jobs:
           GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
           VERIFY_LINKS: "true"
           EXPORT_OBSIDIAN: "false"
-        run: python -m job_monitor.runner daily
+        run: |
+          if [ "${{ inputs.force_reanalyze }}" = "true" ]; then
+            python -m job_monitor.runner daily --force-reanalyze
+          else
+            python -m job_monitor.runner daily
+          fi
 
       - name: Commit updated data and GitHub Pages dashboard
         run: |
