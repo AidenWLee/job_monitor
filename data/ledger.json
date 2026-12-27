@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-25 10:26 KST",
+  "updated_at_kst": "2026-12-27 23:40 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -109,6 +109,72 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-24",
+      "applied_at": ""
+    },
+    "job_1dceacd81f61": {
+      "job_id": "job_1dceacd81f61",
+      "fingerprint": "1dceacd81f61",
+      "company": "삼성바이오로직스",
+      "title": "삼성바이오로직스 경력사원 채용 공고(품질, 경영지원, 공정 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_9c265a710f77": {
+      "job_id": "job_9c265a710f77",
+      "fingerprint": "9c265a710f77",
+      "company": "삼성바이오로직스",
+      "title": "2025년 설비운영지원/전산운영지원 직무 계약직 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_152c702be439": {
+      "job_id": "job_152c702be439",
+      "fingerprint": "152c702be439",
+      "company": "삼성그룹",
+      "title": "2024년 상반기 4/5급 신입사원 채용 공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_a1739b097079": {
+      "job_id": "job_a1739b097079",
+      "fingerprint": "a1739b097079",
+      "company": "삼성그룹",
+      "title": "경력사원 채용(개인정보보호, AI·IT보안)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_dc46f9aabeda": {
+      "job_id": "job_dc46f9aabeda",
+      "fingerprint": "dc46f9aabeda",
+      "company": "인크루트",
+      "title": "에스케이바이오사이언스,SHE(환경관리자) 경력사원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_0c6f327f211a": {
+      "job_id": "job_0c6f327f211a",
+      "fingerprint": "0c6f327f211a",
+      "company": "인크루트",
+      "title": "온리원파트너스 채용 : [바이오제약기업] 경영기획팀장 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-27",
       "applied_at": ""
     }
   }
