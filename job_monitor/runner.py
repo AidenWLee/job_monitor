@@ -166,7 +166,7 @@ def run_daily(cfg: MonitorConfig, force_reanalyze: bool = False) -> None:
     )
 
     index_path = build_dashboard(cfg.data_dir, cfg.docs_dir)
-    print(f"[수집 완료] 원시 {len(raw_jobs)}건 -> 활성 {stats['total_active']}건 (오늘 신규 {stats['new_today']}건, 마감 제외 {stats['expired_marked']}건)")
+    print(f"[수집 완료] 원시 {len(raw_jobs)}건 -> 활성 {stats.get('active_total', len(active_jobs))}건 (오늘 신규 {stats.get('new_today', 0)}건, 마감 제외 {stats.get('auto_expired', 0)}건)")
     print(f"[대시보드 갱신] {index_path}")
 
     if cfg.export_obsidian:
