@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-27 23:40 KST",
+  "updated_at_kst": "2026-12-28 10:21 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -175,6 +175,50 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-27",
+      "applied_at": ""
+    },
+    "job_4bd034c51106": {
+      "job_id": "job_4bd034c51106",
+      "fingerprint": "4bd034c51106",
+      "company": "(의)삼광의료재단",
+      "title": "[삼광의료재단] 임상병리사(진단) 계약직 수시채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-28",
+      "applied_at": ""
+    },
+    "job_dd76d62c373d": {
+      "job_id": "job_dd76d62c373d",
+      "fingerprint": "dd76d62c373d",
+      "company": "삼성그룹 (삼성전자)",
+      "title": "26.11월 전자재료(구미) 총무지원 5급 계약직 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-28",
+      "applied_at": ""
+    },
+    "job_8692720cf9f5": {
+      "job_id": "job_8692720cf9f5",
+      "fingerprint": "8692720cf9f5",
+      "company": "삼광의료재단",
+      "title": "[삼광의료재단] 임상병리사(진단) 계약직 수시채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-28",
+      "applied_at": ""
+    },
+    "job_8f2d69bfa25e": {
+      "job_id": "job_8f2d69bfa25e",
+      "fingerprint": "8f2d69bfa25e",
+      "company": "현대엘리베이터(주) (현대그룹)",
+      "title": "[현대그룹] 그룹 전략기획본부 HR전략팀 경력직",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-28",
       "applied_at": ""
     }
   }
