@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-28 10:21 KST",
+  "updated_at_kst": "2026-12-29 12:46 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -219,6 +219,83 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-28",
+      "applied_at": ""
+    },
+    "job_ead0b51d4c78": {
+      "job_id": "job_ead0b51d4c78",
+      "fingerprint": "ead0b51d4c78",
+      "company": "SK하이퍼",
+      "title": "채용 및 인사운영 담당자 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_144348ff87c3": {
+      "job_id": "job_144348ff87c3",
+      "fingerprint": "144348ff87c3",
+      "company": "리멤버",
+      "title": "[현대그룹] 그룹 전략기획본부 HR전략팀 경력직",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_ba869ebf73f3": {
+      "job_id": "job_ba869ebf73f3",
+      "fingerprint": "ba869ebf73f3",
+      "company": "SK하이퍼",
+      "title": "국내 변호사 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_652bfcbe9054": {
+      "job_id": "job_652bfcbe9054",
+      "fingerprint": "652bfcbe9054",
+      "company": "SK그룹",
+      "title": "[SK네트웍스서비스] 2026년 12월 Solution CIC 사업기획 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_e0e731bfac65": {
+      "job_id": "job_e0e731bfac65",
+      "fingerprint": "e0e731bfac65",
+      "company": "LinkedIn",
+      "title": "H2Fit: Strength and Conditioning Coach - Camp Carroll ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_0fcaded1250b": {
+      "job_id": "job_0fcaded1250b",
+      "fingerprint": "0fcaded1250b",
+      "company": "인크루트",
+      "title": "2027년도 충주체험관광센터 단기인력 채용 공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_0d6cf1e541cb": {
+      "job_id": "job_0d6cf1e541cb",
+      "fingerprint": "0d6cf1e541cb",
+      "company": "인크루트",
+      "title": "H/W설계 및 펌웨어 개발 (센서류 및 소형 컨트롤보드) 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-29",
       "applied_at": ""
     }
   }
