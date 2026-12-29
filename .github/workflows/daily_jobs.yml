@@ -2,8 +2,8 @@ name: Daily Job Monitor & Dashboard
 
 on:
   schedule:
-    # 매일 KST 06:17 = UTC 21:17 (전일) — 정각 지연 완화
-    - cron: "17 21 * * *"
+    # 매일 KST 08:45 = UTC 23:45 (전일)
+    - cron: "45 23 * * *"
   workflow_dispatch:
     inputs:
       force_reanalyze:

@@ -33,13 +33,26 @@ class LinkCheckResult:
     page_text: str = ""
     company_clues_text: str = ""
     detected_deadline: str = ""
+    link_type: str = "없음"
+    is_blocked: bool = False
 
+
+
+def classify_link_type(url: str) -> str:
+    raw = (url or "").strip().lower()
+    if not raw or not raw.startswith(("http://", "https://")):
+        return "없음"
+    search_hints = ("google.com/search", "search?", "q=", "query=", "keyword=", "/search/", "recruit/joblist")
+    if any(h in raw for h in search_hints):
+        return "검색"
+    return "원문"
 
 def verify_job_link(url: str, timeout: int = 10, today_str: str | None = None) -> LinkCheckResult:
     """트래킹 URL 리다이렉트를 추적하고, 원문 페이지 접속 가능 여부와 마감 문구를 확인한다."""
     raw = (url or "").strip()
-    if not raw or not raw.startswith(("http://", "https://")):
-        return LinkCheckResult(raw, False, False, "유효한 URL 없음")
+    ltype = classify_link_type(raw)
+    if ltype == "없음":
+        return LinkCheckResult(raw, False, False, "링크 없음", link_type="없음")
 
     parsed = urlparse(raw)
     if not parsed.netloc:
@@ -50,9 +63,8 @@ def verify_job_link(url: str, timeout: int = 10, today_str: str | None = None) -
         final_url = resp.url or raw
         if resp.status_code == 404 or resp.status_code == 410:
             return LinkCheckResult(final_url, False, True, f"HTTP {resp.status_code} (삭제/마감)")
-        if resp.status_code >= 400:
-            # 로그인 벽(LinkedIn 등 403/999)은 링크 자체는 보존하되 미검증 표기
-            return LinkCheckResult(final_url, False, False, f"접근 제한(HTTP {resp.status_code})")
+        if resp.status_code in (401, 403, 429, 999) or resp.status_code >= 400:
+            return LinkCheckResult(final_url, False, False, "차단", link_type=classify_link_type(final_url), is_blocked=True)
 
         resp.encoding = resp.apparent_encoding or resp.encoding or "utf-8"
         parsed_page = parse_job_html(resp.text or "", today_str=today_str)
@@ -64,6 +76,8 @@ def verify_job_link(url: str, timeout: int = 10, today_str: str | None = None) -
             page_text=parsed_page["page_text"],
             company_clues_text=parsed_page["company_clues_text"],
             detected_deadline=parsed_page["detected_deadline"],
+            link_type=classify_link_type(final_url),
+            is_blocked=False,
         )
-    except requests.RequestException as exc:
-        return LinkCheckResult(raw, False, False, f"연결 확인 실패({exc.__class__.__name__})")
+    except requests.RequestException:
+        return LinkCheckResult(raw, False, False, "차단", link_type=ltype, is_blocked=True)

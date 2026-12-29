@@ -18,6 +18,9 @@ DEFAULT_NAVER_JOB_FOLDERS: tuple[str, ...] = (
 # 지원자 기준 프로필 (12 Career/커리어-이직-경력 원장.md 및 AI 지시문 반영)
 CANDIDATE_PROFILE = {
     "experience_years": 10,
+    "total_experience_years": 10,
+    "management_experience_years": 7,
+    "preferred_regions": "서울·판교·수도권(개포동 기준)",
     "home_base": "서울 강남구 개포동",
     "education": "생명과학/약학 석사",
     "core_background": (
@@ -56,6 +59,7 @@ SITE_SEARCH_QUERIES: tuple[tuple[str, str], ...] = (
     ("사람인", 'site:saramin.co.kr/zf_user/jobs ("연구기획" OR "R&D 전략" OR "바이오 BD" OR "학술지원" OR "재단")'),
     ("잡코리아", 'site:jobkorea.co.kr/Recruit/GI_Read ("연구기획" OR "R&D" OR "바이오" OR "학술" OR "사회공헌")'),
     ("리멤버", 'site:career.rememberapp.co.kr ("연구기획" OR "R&D" OR "BD" OR "Medical Affairs" OR "HR")'),
+    ("unjobs", 'site:unjobs.org/vacancies ("Science" OR "Research" OR "Program" OR "Grant" OR "Health" OR "Korea" OR "Seoul")'),
     ("BRIC/Nature", '(site:ibric.org/bric/biojob OR site:nature.com/naturecareers) ("연구기획" OR "R&D" OR "Program Manager" OR "Grant" OR "바이오")'),
 )
 
