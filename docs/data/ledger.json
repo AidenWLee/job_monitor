@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-29 (Mobile Sync)",
+  "updated_at_kst": "2026-12-30 12:44 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -494,6 +494,72 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-29",
+      "applied_at": ""
+    },
+    "job_de058c21059c": {
+      "job_id": "job_de058c21059c",
+      "fingerprint": "de058c21059c",
+      "company": "SK그룹",
+      "title": "[SK인텔릭스] Data Scientist(데이터 분석/AI 모델링) 경력 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_37a5a8e0f538": {
+      "job_id": "job_37a5a8e0f538",
+      "fingerprint": "37a5a8e0f538",
+      "company": "인크루트",
+      "title": "[차병원·바이오그룹] 총괄운영팀 직원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_5b2a4282e306": {
+      "job_id": "job_5b2a4282e306",
+      "fingerprint": "5b2a4282e306",
+      "company": "인크루트",
+      "title": "소나무요양원에서 요양보호사(주주야야휴휴) 선생님 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_f86ed0e5f1d4": {
+      "job_id": "job_f86ed0e5f1d4",
+      "fingerprint": "f86ed0e5f1d4",
+      "company": "인크루트",
+      "title": "메디플러스의원,간호조무사 채용(1년계약-육아휴직대체 채용).",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_75e3efdf8c32": {
+      "job_id": "job_75e3efdf8c32",
+      "fingerprint": "75e3efdf8c32",
+      "company": "리멤버",
+      "title": "[수술로봇/상장준비] HR 매니저 - (주)엔도로보틱스 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_f69f1d7ac8ea": {
+      "job_id": "job_f69f1d7ac8ea",
+      "fingerprint": "f69f1d7ac8ea",
+      "company": "unjobs",
+      "title": "DT Global Vacancy: RFP - Grant Jawa Barat PHC, Indonesia",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-30",
       "applied_at": ""
     }
   }
