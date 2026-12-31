@@ -1,4 +1,178 @@
 {
-  "updated_at_kst": "",
-  "companies": {}
+  "updated_at_kst": "2026-12-31 17:48 KST",
+  "companies": {
+    "unitedstatespharmacopeialconventionusp": {
+      "company_key": "unitedstatespharmacopeialconventionusp",
+      "company_name": "United States Pharmacopeial Convention (USP)",
+      "updated_at": "2026-12-31",
+      "overview": "업종: 의약품 표준 제정 및 공정서 발간 비영리 단체·규모: 연매출 약 3.5억 달러 수준·설립연도: 1820년·상장 여부: 비영리",
+      "reputation": "전 세계 의약품 품질 기준을 설정하는 공신력 있는 비영리 표준 기구로 업계 내 인지도 매우 높음 (근거: 미국 약전 및 글로벌 규제 기관 협력)",
+      "avg_salary": "미확인",
+      "avg_salary_source": "미확인",
+      "expected_8y_salary": "미확인",
+      "salary_confidence": "미확인",
+      "position_memo": "서울 지사의 Business Development Manager 포지션은 글로벌 제약 표준 및 규제에 대한 이해와 영업·파트너십 역량이 모두 요구됨. 국내 제약사와의 협력 채널 구축 및 본사와의 원활한 소통 능력이 핵심 체크포인트임.",
+      "expected_8y_min": 0,
+      "salary_sources": [],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "미확인",
+      "expected_10y_min": 0
+    },
+    "국가신약개발재단": {
+      "company_key": "국가신약개발재단",
+      "company_name": "(재)국가신약개발재단",
+      "updated_at": "2026-12-31",
+      "overview": "의학 및 약학 연구개발업 / 사원수 약 46명(국민연금 기준) / 2011년 설립 / 비상장",
+      "reputation": "국가신약개발사업을 전담하는 전문 재단법인으로, 국내 신약 개발 및 글로벌 진출 지원 분야에서 공신력과 인지도를 확보하고 있음",
+      "avg_salary": "6,066만원 ~ 8,419만원 (출처별 상이)",
+      "avg_salary_source": "사람인 및 인크루트 (2024~2026년 기준)",
+      "expected_8y_salary": "5,000만원 ~ 7,000만원 수준 추정",
+      "salary_confidence": "추정",
+      "position_memo": "R&D운영관리팀 포지션은 신약개발 R&D 과제 관리 및 기획 업무에 대한 전문성과 유관 경력 요건을 충족해야 합니다. 재단 사업 특성상 정부 정책 및 바이오 제약 트렌드에 대한 이해도가 중요합니다.",
+      "expected_8y_min": 5000,
+      "salary_sources": [
+        {
+          "source": "사람인",
+          "year": "2024",
+          "amount": "8,419만원",
+          "amount_manwon": 8419
+        },
+        {
+          "source": "인크루트",
+          "year": "2024",
+          "amount": "6,172만원",
+          "amount_manwon": 6172
+        },
+        {
+          "source": "잡플래닛",
+          "year": "2026",
+          "amount": "8년차 5,024만원",
+          "amount_manwon": 5024
+        }
+      ],
+      "salary_divergence_note": "출처 간 연봉 차이 68% (20% 초과) — 모든 출처를 함께 표기합니다.",
+      "expected_10y_salary": "5,000만원 ~ 7,000만원 수준 추정",
+      "expected_10y_min": 5000
+    },
+    "sk플라즈마": {
+      "company_key": "sk플라즈마",
+      "company_name": "SK플라즈마",
+      "updated_at": "2026-12-31",
+      "overview": "의료 및 의약품 제약/바이오 업종, 종업원수 약 427명, 2015년 3월 설립된 대기업 계열 비상장 혈액제제 전문 기업",
+      "reputation": "SK케미칼의 자회사로 SK 브랜드 타이틀을 보유하고 있으며, 혈장분획제제 분야에서 안정적인 성장성과 우수한 조직문화 및 복지 환경으로 인지도 보유",
+      "avg_salary": "약 6,149만원 ~ 6,533만원",
+      "avg_salary_source": "자소서닷컴 및 캐치 2026년 기업정보",
+      "expected_8y_salary": "약 7,500만원 ~ 8,500만원 수준",
+      "salary_confidence": "추정",
+      "position_memo": "개발전략 포지션은 제약·바이오 산업에 대한 높은 이해도와 전략적 기획 역량이 필수적입니다. SK 계열사 간 중복 지원 제한 규정을 확인해야 합니다.",
+      "expected_8y_min": 7500,
+      "salary_sources": [
+        {
+          "source": "자소서닷컴",
+          "year": "2026",
+          "amount": "약 6,149만원",
+          "amount_manwon": 6149
+        },
+        {
+          "source": "캐치",
+          "year": "2026",
+          "amount": "약 6,533만원",
+          "amount_manwon": 6533
+        }
+      ],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "약 7,500만원 ~ 8,500만원 수준",
+      "expected_10y_min": 7500
+    },
+    "sk바이오사이언스": {
+      "company_key": "sk바이오사이언스",
+      "company_name": "SK바이오사이언스",
+      "updated_at": "2026-12-31",
+      "overview": "백신 및 바이오의약품 연구, 개발, 생산을 영위하는 기업으로 SK케미칼의 백신사업부문에서 분할하여 설립된 유가증권시장(KOSPI) 상장 기업입니다.",
+      "reputation": "국내 대표 백신 전문 바이오 기업으로 팬데믹 대응 백신 개발 역량을 갖추고 있으며, 업계 내 우수한 연구 인프라와 쾌적한 근무환경으로 인지도가 높습니다.",
+      "avg_salary": "6,784만 원",
+      "avg_salary_source": "DART 사업보고서 (2025년 기준)",
+      "expected_8y_salary": "약 8,000만 원 ~ 9,500만 원",
+      "salary_confidence": "추정",
+      "position_memo": "수시채용 공고별로 요구하는 세부 경력 요건과 직무 전문성이 상이하므로 관련 프로젝트 수행 경험을 명확히 정리해야 합니다. 성과급 변동성과 R&D 파이프라인 진행 상황을 입사 전 확인하는 것이 좋습니다.",
+      "expected_8y_min": 8000,
+      "salary_sources": [
+        {
+          "source": "DART 사업보고서",
+          "year": "2025",
+          "amount": "6,784만 원",
+          "amount_manwon": 6784
+        },
+        {
+          "source": "사람인 및 국민연금 통계 기준",
+          "year": "2025",
+          "amount": "6,783만 원 ~ 7,051만 원",
+          "amount_manwon": 6783
+        }
+      ],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "약 8,000만 원 ~ 9,500만 원",
+      "expected_10y_min": 8000
+    },
+    "삼성바이오로직스": {
+      "company_key": "삼성바이오로직스",
+      "company_name": "삼성바이오로직스",
+      "updated_at": "2026-12-31",
+      "overview": "바이오의약품 CDMO(위탁개발생산) 업종, 임직원 약 4,500~5,000명 규모, 2011년 4월 설립, KOSPI 상장 기업",
+      "reputation": "글로벌 1위 수준의 생산능력(78만4000ℓ)을 보유한 세계적인 CDMO 톱티어 기업으로 업계 내 인지도와 선호도가 매우 높음",
+      "avg_salary": "1억 1,400만원",
+      "avg_salary_source": "기업도감 및 캐치(CATCH) 공시 기준",
+      "expected_8y_salary": "약 1억 2,000만원 ~ 1억 4,000만원",
+      "salary_confidence": "추정",
+      "position_memo": "글로벌 규격에 부합하는 품질 및 공정 관리 역량이 필수적이며, 교대근무 여부나 부서별 업무 강도를 사전에 확인해야 함",
+      "expected_8y_min": 12000,
+      "salary_sources": [
+        {
+          "source": "기업도감 및 캐치(CATCH)",
+          "year": "2025",
+          "amount": "1억 1,400만원",
+          "amount_manwon": 11400
+        },
+        {
+          "source": "금융감독원 전자공시시스템(사업보고서)",
+          "year": "2023",
+          "amount": "9,900만원",
+          "amount_manwon": 9900
+        }
+      ],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "약 1억 2,000만원 ~ 1억 4,000만원",
+      "expected_10y_min": 12000
+    },
+    "삼성그룹": {
+      "company_key": "삼성그룹",
+      "company_name": "삼성그룹",
+      "updated_at": "2026-12-31",
+      "overview": "대한민국 최대의 기업집단(그룹)으로 전자, 금융, 중공업, 바이오 등 다양한 업종의 계열사를 보유하고 있으며, 주요 계열사는 유가증권시장(KOSPI)에 상장되어 있습니다.",
+      "reputation": "국내 최고 수준의 인지도와 브랜드 가치를 지니고 있으며, 우수한 복리후생과 높은 보수 수준으로 구직자 선호도가 가장 높은 그룹 중 하나입니다.",
+      "avg_salary": "약 8,000만 원 ~ 1억 원 이상 (계열사 및 직무별 상이)",
+      "avg_salary_source": "인크루트 및 언론 보도(노조 기준 연봉 8천만 원대 초반 등)",
+      "expected_8y_salary": "약 8,500만 원 ~ 1억 1,000만 원 (추정)",
+      "salary_confidence": "추정",
+      "position_memo": "소장품관리 및 전시행정 직무는 전문성과 관련 경력(미술관, 박물관 등)의 연계성이 중요하며, 계열사별 문화재단 및 미술관 채용 공고의 세부 자격요건을 면밀히 확인해야 합니다.",
+      "expected_8y_min": 8500,
+      "salary_sources": [
+        {
+          "source": "인크루트 삼성전자 기업정보",
+          "year": "2026",
+          "amount": "국민연금 기반 평균연봉 추정",
+          "amount_manwon": 8000
+        },
+        {
+          "source": "KBS 뉴스보도(삼성지부 기준)",
+          "year": "2026",
+          "amount": "연봉 8천만 원대 초반 기준",
+          "amount_manwon": 8000
+        }
+      ],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "약 8,500만 원 ~ 1억 1,000만 원 (추정)",
+      "expected_10y_min": 8500
+    }
+  }
 }
