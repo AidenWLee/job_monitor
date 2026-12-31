@@ -17,15 +17,17 @@ DEFAULT_NAVER_JOB_FOLDERS: tuple[str, ...] = (
 
 # 지원자 기준 프로필 (12 Career/커리어-이직-경력 원장.md 및 AI 지시문 반영)
 CANDIDATE_PROFILE = {
-    "experience_years": 10,
-    "total_experience_years": 10,
-    "management_experience_years": 7,
+    "experience_years": 11,
+    "total_experience_years": 11,
+    "management_experience_years": 8,
+    "salary_reference_years": 11,
     "preferred_regions": "서울·판교·수도권(개포동 기준)",
     "home_base": "서울 강남구 개포동",
-    "education": "생명과학/약학 석사",
+    "education": "생명과학/약학 석사 (고려대 식품생명공학 학사 · 경희대 나노의약생명과학 석사)",
     "core_background": (
-        "비영리 과학재단 사무국 총괄(R&D 연구지원 제도 설계·전주기 관리·심사·이사회·예산/감사·국제 컨퍼런스) "
-        "+ 한국뇌연구원 연구 실무 + 개인 AI 업무 자동화 인프라 구축"
+        "서경배과학재단 사무국 총괄(2018.08~현재, 8년 5개월: R&D 연구지원 제도 설계·전주기 관리·심사·이사회·예산/감사·국제 컨퍼런스) "
+        "+ 뉴라클사이언스 선임연구원(2018.04~06) + 한국뇌연구원 뇌질환연구부 연구원(2016.04~2018.01) "
+        "+ 연세의료원 세브란스병원 암전이연구센터 연구원(2010.03~2011.03) + 개인 AI 업무 자동화 인프라 구축"
     ),
     "target_tracks": [
         "H1: 학술·연구지원 재단/기관 (연구기획·사업관리·학술지원·국제협력)",

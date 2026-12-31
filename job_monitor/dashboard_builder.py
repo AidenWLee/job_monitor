@@ -76,24 +76,24 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 
     <!-- ==================== 1. 채용 공고 보드 ==================== -->
     <div id="boardJobs" class="space-y-4">
-      <!-- 요약 지표 -->
+      <!-- 요약 지표 (클릭 시 정렬·필터 바로 적용) -->
       <section class="grid grid-cols-4 gap-2">
-        <div class="bg-white rounded-xl p-2.5 border border-slate-200 shadow-xs text-center">
+        <button id="statBtnTotal" type="button" onclick="applyStatShortcut('total')" class="bg-white rounded-xl p-2.5 border border-slate-200 shadow-xs text-center hover:bg-slate-50 active:scale-[0.98] transition cursor-pointer">
           <div class="text-[11px] text-slate-500">활성 공고</div>
           <div id="statTotal" class="text-lg font-extrabold text-slate-900">0</div>
-        </div>
-        <div class="bg-white rounded-xl p-2.5 border border-emerald-200 shadow-xs text-center">
+        </button>
+        <button id="statBtnNew" type="button" onclick="applyStatShortcut('new')" class="bg-white rounded-xl p-2.5 border border-emerald-200 shadow-xs text-center hover:bg-emerald-50/50 active:scale-[0.98] transition cursor-pointer">
           <div class="text-[11px] text-emerald-700 font-medium">오늘 신규</div>
           <div id="statNew" class="text-lg font-extrabold text-emerald-600">0</div>
-        </div>
-        <div class="bg-white rounded-xl p-2.5 border border-indigo-200 shadow-xs text-center">
+        </button>
+        <button id="statBtnHigh" type="button" onclick="applyStatShortcut('high')" class="bg-white rounded-xl p-2.5 border border-indigo-200 shadow-xs text-center hover:bg-indigo-50/50 active:scale-[0.98] transition cursor-pointer">
           <div class="text-[11px] text-indigo-700 font-medium">적합도 상</div>
           <div id="statHigh" class="text-lg font-extrabold text-indigo-600">0</div>
-        </div>
-        <div class="bg-white rounded-xl p-2.5 border border-amber-200 shadow-xs text-center">
+        </button>
+        <button id="statBtnPinned" type="button" onclick="applyStatShortcut('pinned')" class="bg-white rounded-xl p-2.5 border border-amber-200 shadow-xs text-center hover:bg-amber-50/50 active:scale-[0.98] transition cursor-pointer">
           <div class="text-[11px] text-amber-700 font-medium">내 관심</div>
           <div id="statPinned" class="text-lg font-extrabold text-amber-600">0</div>
-        </div>
+        </button>
       </section>
 
       <!-- 내 관심 공고 고정 영역 -->
@@ -116,7 +116,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
             <option value="fit">정렬: 적합도 높은 순</option>
             <option value="deadline">정렬: 마감 임박순</option>
             <option value="newest">정렬: 최신 수집순</option>
-            <option value="salary">정렬: 8년차 예상 연봉순</option>
+            <option value="salary">정렬: 11년차 예상 연봉순</option>
             <option value="pass_prob">정렬: 합격 가능성 순</option>
             <option value="desire">정렬: 선호도 순</option>
           </select>
@@ -155,7 +155,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       </section>
 
       <!-- 공고 리스트 -->
-      <section class="space-y-2.5">
+      <section id="jobListSection" class="space-y-2.5">
         <div class="flex items-center justify-between text-xs text-slate-500">
           <span id="listSummary">공고 0건</span>
           <label class="flex items-center gap-1 cursor-pointer select-none">
@@ -173,7 +173,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <section class="bg-white rounded-xl p-3.5 border border-indigo-200 shadow-xs space-y-2">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-bold text-indigo-900">🔍 기관 정보 조사 요청</h2>
-          <span class="text-[11px] text-slate-500">개요 · 인지도 · 평균연봉 · 8년차 예상연봉</span>
+          <span class="text-[11px] text-slate-500">개요 · 인지도 · 평균연봉 · 11년차 예상연봉</span>
         </div>
         <div class="flex gap-2">
           <input id="newCompanyInput" type="text" placeholder="기관/기업명 입력 (예: 유한양행, 삼성바이오로직스, 아산사회복지재단)" class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-600" />
@@ -194,7 +194,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <section class="flex gap-2">
         <input id="companySearch" type="search" oninput="renderCompanies()" placeholder="조사된 기관명 · 업종 · 메모 검색..." class="flex-1 text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-slate-900" />
         <select id="companySort" onchange="renderCompanies()" class="text-xs font-semibold bg-slate-900 text-white rounded-lg px-2.5 py-2">
-          <option value="salary">8년차 예상 연봉순</option>
+          <option value="salary">11년차 예상 연봉순</option>
           <option value="updated">최근 조사순</option>
           <option value="name">기관명순</option>
         </select>
@@ -339,7 +339,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     }
 
     function linkTypeBadge(job) {
-      const lt = job.link_type || (job.url ? "원문" : "없음");
+      const rawUrl = (job.url || "").trim();
+      let lt = "없음";
+      if (rawUrl) {
+        const isSearchUrl = /google\.com\/search|search\.naver|zf_user\/search|jobkorea\.co\.kr\/Search/i.test(rawUrl);
+        lt = (job.link_type === "검색" || isSearchUrl) ? "검색" : "원문";
+      }
       const blocked = job.link_blocked || job.link_status_note === "차단";
       const base = lt === "원문"
         ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">링크: 원문</span>`
@@ -506,13 +511,80 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       render();
     }
 
-    function toggleNewOnly() {
-      NEW_ONLY = !NEW_ONLY;
+    function syncNewOnlyBtn() {
       const btn = document.getElementById("newOnlyBtn");
+      if (!btn) return;
       btn.className = NEW_ONLY
         ? "shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-600 text-white"
         : "shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+    }
+
+    function toggleNewOnly() {
+      NEW_ONLY = !NEW_ONLY;
+      syncNewOnlyBtn();
       render();
+    }
+
+    function applyStatShortcut(mode) {
+      const sortEl = document.getElementById("sortSelect");
+      const statusEl = document.getElementById("statusFilter");
+      const empEl = document.getElementById("empFilter");
+      const qualEl = document.getElementById("qualFilter");
+      if (mode === "total") {
+        TIER_FILTER = "ALL";
+        NEW_ONLY = false;
+        if (statusEl) statusEl.value = "ALL";
+        if (empEl) empEl.value = "ALL";
+        if (qualEl) qualEl.value = "ALL";
+        if (sortEl) sortEl.value = "fit";
+        setTierFilter("ALL");
+        syncNewOnlyBtn();
+        render();
+        document.getElementById("jobListSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("전체 활성 공고 · 적합도 높은 순으로 정렬했습니다.");
+      } else if (mode === "new") {
+        TIER_FILTER = "ALL";
+        NEW_ONLY = !NEW_ONLY;
+        if (statusEl) statusEl.value = "ALL";
+        if (sortEl) sortEl.value = NEW_ONLY ? "newest" : "fit";
+        setTierFilter("ALL");
+        syncNewOnlyBtn();
+        render();
+        document.getElementById("jobListSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(NEW_ONLY ? "오늘 신규 공고만 최신순으로 표시합니다." : "오늘 신규 필터를 해제했습니다.");
+      } else if (mode === "high") {
+        const nextTier = TIER_FILTER === "상" ? "ALL" : "상";
+        NEW_ONLY = false;
+        if (statusEl) statusEl.value = "ALL";
+        if (sortEl) sortEl.value = "fit";
+        setTierFilter(nextTier);
+        syncNewOnlyBtn();
+        render();
+        document.getElementById("jobListSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(nextTier === "상" ? "적합도 상(75점 이상) 공고만 높은 순으로 표시합니다." : "적합도 필터를 해제했습니다.");
+      } else if (mode === "pinned") {
+        const pinnedSec = document.getElementById("pinnedSection");
+        if (pinnedSec && !pinnedSec.classList.contains("hidden")) {
+          pinnedSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("내 관심 공고 영역으로 이동했습니다.");
+        } else {
+          showToast("아직 관심·지원예정·지원함으로 표시한 공고가 없습니다.");
+        }
+      }
+    }
+
+    function updateStatCardHighlights() {
+      const bTotal = document.getElementById("statBtnTotal");
+      const bNew = document.getElementById("statBtnNew");
+      const bHigh = document.getElementById("statBtnHigh");
+      if (!bTotal || !bNew || !bHigh) return;
+      const isDefault = TIER_FILTER === "ALL" && !NEW_ONLY && (document.getElementById("statusFilter")?.value === "ALL");
+      bTotal.classList.toggle("ring-2", isDefault);
+      bTotal.classList.toggle("ring-slate-400", isDefault);
+      bNew.classList.toggle("ring-2", NEW_ONLY);
+      bNew.classList.toggle("ring-emerald-500", NEW_ONLY);
+      bHigh.classList.toggle("ring-2", TIER_FILTER === "상");
+      bHigh.classList.toggle("ring-indigo-500", TIER_FILTER === "상");
     }
 
     function targetCompanyName(job) {
@@ -577,7 +649,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       const moreBtn = compReport
         ? `<button onclick="openCompanyModal('${esc(compReport.company_key)}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">더 알아보기</button>`
         : (pending
-          ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">⏳ 조사 대기</span>`
+          ? `<button onclick="requestCompanyResearch('${esc(reqComp).replace(/'/g, "\\'")}', '${esc(job.title).replace(/'/g, "\\'")}')" title="클릭해 즉시 조사 재요청" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition">⏳ 조사 대기 · 재요청</button>`
           : `<button onclick="requestCompanyResearch('${esc(reqComp).replace(/'/g, "\\'")}', '${esc(job.title).replace(/'/g, "\\'")}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">더 알아보기</button>`);
 
       const est8y = (compReport && (compReport.expected_8y_salary || compReport.expected_10y_salary)) || job.estimated_salary_8y || job.estimated_salary_10y || "미확인";
@@ -617,10 +689,10 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">💰 공고연봉: ${esc(job.salary_info || "미확인")}</span>
           </div>
 
-          <!-- 경력 8년차 예상 연봉 -->
+          <!-- 경력 11년차 예상 연봉 -->
           <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
             <div class="flex items-center gap-1.5">
-              <span class="font-bold text-slate-800">📊 경력 8년차 예상 연봉:</span>
+              <span class="font-bold text-slate-800">📊 경력 11년차 예상 연봉:</span>
               <span class="font-extrabold text-indigo-700">${esc(est8y)}</span>
               ${confBadge(estConf)}
             </div>
@@ -735,6 +807,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       document.getElementById("statPinned").textContent = pinned.length;
       document.getElementById("tabJobsCount").textContent = liveJobs.length;
       document.getElementById("listSummary").textContent = `표시 공고 ${sorted.length}건`;
+      updateStatCardHighlights();
 
       const listEl = document.getElementById("jobList");
       if (sorted.length === 0) {
@@ -761,7 +834,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         pSec.classList.remove("hidden");
         document.getElementById("pendingQueueCount").textContent = PENDING_QUEUE.length;
         document.getElementById("pendingQueueList").innerHTML = PENDING_QUEUE.map(p =>
-          `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900">⏳ ${esc(p.company_name)}</span>`
+          `<button onclick="requestCompanyResearch('${esc(p.company_name).replace(/'/g, "\\'")}', '${esc(p.position_title || "").replace(/'/g, "\\'")}')" title="클릭해 즉시 조사 실행" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition">⏳ ${esc(p.company_name)} ↻</button>`
         ).join("");
       } else {
         pSec.classList.add("hidden");
@@ -811,7 +884,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">${esc(c.avg_salary || "미확인")}</div>
               </div>
               <div class="bg-indigo-50/60 rounded-lg p-2.5 border border-indigo-100">
-                <div class="text-[10px] text-indigo-700 font-semibold flex items-center gap-1">경력 8년차 예상 연봉 ${confBadge(c.salary_confidence)}</div>
+                <div class="text-[10px] text-indigo-700 font-semibold flex items-center gap-1">경력 11년차 예상 연봉 ${confBadge(c.salary_confidence)}</div>
                 <div class="text-sm font-extrabold text-indigo-900 mt-0.5">${esc(est8y)}</div>
               </div>
             </div>
@@ -839,7 +912,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
             <div class="text-[10px] text-slate-400 mt-0.5">${esc(c.avg_salary_source || "출처 미확인")}</div>
           </div>
           <div class="bg-indigo-50 rounded-lg p-2.5 border border-indigo-100">
-            <div class="text-[10px] text-indigo-700">경력 8년차 예상 ${confBadge(c.salary_confidence)}</div>
+            <div class="text-[10px] text-indigo-700">경력 11년차 예상 ${confBadge(c.salary_confidence)}</div>
             <div class="font-bold text-indigo-900 mt-0.5">${esc(est8y)}</div>
           </div>
         </div>

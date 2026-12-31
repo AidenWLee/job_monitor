@@ -91,7 +91,7 @@ def _build_system_prompt() -> str:
    - score_level (0~20점): 직급·책임 수준 (팀장/리드/과차장급·관리 경력 부합도)
    - score_condition (0~15점): 근무 가능 지역·정규직 여부·처우 조건 부합도
    - 등급 기준: 합계 75점 이상 = 상, 50~74점 = 중, 50점 미만 = 하.
-5. 경력 8년차 예상 연봉 (estimated_salary_8y):
+5. 경력 {CANDIDATE_PROFILE['salary_reference_years']}년차 예상 연봉 (estimated_salary_8y):
    - 공고에 명시된 연봉이 있으면 salary_confidence="확인", 기업군·업종·직급 기준 합리적 추정이면 "추정", 근거 부족 시 "미확인" 및 estimated_salary_8y_min=0으로 두세요.
 6. 원문 마감 여부 (is_closed_in_page):
    - 오늘 날짜(today_kst) 기준으로 마감·종료된 공고이거나 deadline이 오늘보다 이전이면 true.

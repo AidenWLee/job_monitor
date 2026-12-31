@@ -6,7 +6,7 @@ data/companies.json에 저장하고 대시보드를 갱신한다:
   1) 기관 개요(업종·규모·설립·상장 여부)
   2) 업계 내 인지도와 근거
   3) 평균 연봉(출처·기준연도 필수, 출처 간 20% 초과 차이 시 복수 출처 모두 표시)
-  4) 경력 8년차 예상 연봉(범위·산정 근거·신뢰도: 확인/추정/미확인)
+  4) 경력 11년차 예상 연봉(범위·산정 근거·신뢰도: 확인/추정/미확인)
   5) 해당 포지션 관련 메모·주의점(최대 2줄)
 """
 from __future__ import annotations
@@ -151,7 +151,7 @@ def research_with_gemini(
 
     client = genai.Client(api_key=api_key)
     prompt = f"""대상 기관/기업: {company_name}
-관심 포지션: {position_title or '경력 8~10년차 연구기획/전략/운영'}
+관심 포지션: {position_title or '경력 11년차(관리 8년) 연구기획/전략/운영'}
 기준일: {today_str}
 
 [웹 검색 참고 근거]
@@ -164,7 +164,7 @@ def research_with_gemini(
    - 평균 연봉은 상장사 DART 사업보고서, 비영리 공익법인 공시, 국민연금/잡플래닛/크레딧잡 등 출처와 기준연도를 반드시 표기하세요.
    - 확인된 출처가 여러 개이면 모두 salary_sources 배열에 넣으세요(특히 출처 간 20% 넘게 차이 나면 반드시 전부 포함). 확인 불가 시 avg_salary='미확인', avg_salary_source='미확인', salary_sources=[].
 4) expected_8y_salary, expected_8y_min(만원 단위 정수, 미확인 시 0), salary_confidence:
-   - 경력 8년차 예상 연봉 범위 및 산정 근거.
+   - 경력 11년차(관리 경력 8년) 기준 예상 연봉 범위 및 산정 근거.
    - 공식 공시·확인 데이터 기반이면 '확인', 동종업계/평균연봉 역산이면 '추정', 근거 부족 시 '미확인'.
 5) position_memo: 해당 포지션 주의점·체크포인트 (최대 2줄).
 """
