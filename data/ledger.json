@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-30 12:44 KST",
+  "updated_at_kst": "2026-12-31 12:53 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -560,6 +560,116 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-30",
+      "applied_at": ""
+    },
+    "job_831a69dca4a0": {
+      "job_id": "job_831a69dca4a0",
+      "fingerprint": "831a69dca4a0",
+      "company": "Serco",
+      "title": "H2Fit: Strength and Conditioning Coach - Camp Carroll",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_27a1bdd1a706": {
+      "job_id": "job_27a1bdd1a706",
+      "fingerprint": "27a1bdd1a706",
+      "company": "SK그룹",
+      "title": "지원",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_1caef8a508e0": {
+      "job_id": "job_1caef8a508e0",
+      "fingerprint": "1caef8a508e0",
+      "company": "삼성그룹",
+      "title": "5급 첨단보안직(CS) 신입사원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_c185b454b5f9": {
+      "job_id": "job_c185b454b5f9",
+      "fingerprint": "c185b454b5f9",
+      "company": "인크루트",
+      "title": "2026년 이천시청소년재단 제5차 직원채용 공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_1e2b96a5d5b0": {
+      "job_id": "job_1e2b96a5d5b0",
+      "fingerprint": "1e2b96a5d5b0",
+      "company": "인크루트",
+      "title": "의삼성의료재단 채용 : 임상시험센터 임상연구코디네이터 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_36533cf324e3": {
+      "job_id": "job_36533cf324e3",
+      "fingerprint": "36533cf324e3",
+      "company": "인크루트",
+      "title": "(재공고)2026년 이천시청소년재단 제4차 직원채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_19e3198b9fd9": {
+      "job_id": "job_19e3198b9fd9",
+      "fingerprint": "19e3198b9fd9",
+      "company": "인크루트",
+      "title": "재단법인 충남연구원,2026년 제7회 직원 공개채용 재공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_185261d44782": {
+      "job_id": "job_185261d44782",
+      "fingerprint": "185261d44782",
+      "company": "인크루트",
+      "title": "[분당차병원] 소아전문응급의료센터 진료교수 초빙 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_b45c1b5020a7": {
+      "job_id": "job_b45c1b5020a7",
+      "fingerprint": "b45c1b5020a7",
+      "company": "사람인",
+      "title": "(의)인당의료재단 부산혜민요양병원 간호사 채용 공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "job_c77ed6caf6f7": {
+      "job_id": "job_c77ed6caf6f7",
+      "fingerprint": "c77ed6caf6f7",
+      "company": "리멤버",
+      "title": "(주)엔도로보틱스 채용 | [수술로봇/상장준비] HR 매니저 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
       "applied_at": ""
     }
   }
