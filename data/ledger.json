@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-31 12:53 KST",
+  "updated_at_kst": "2026-12-31 (Mobile Sync)",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -667,6 +667,50 @@
       "company": "리멤버",
       "title": "(주)엔도로보틱스 채용 | [수술로봇/상장준비] HR 매니저 ...",
       "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "53c949620b80": {
+      "job_id": "job_53c949620b80",
+      "fingerprint": "53c949620b80",
+      "company": "분당서울대학교병원",
+      "title": "국책연구사업 총괄운영 연구원 모집",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "0900e34627f2": {
+      "job_id": "job_0900e34627f2",
+      "fingerprint": "0900e34627f2",
+      "company": "사람인",
+      "title": "(의)동림의료재단에서 요양병원 원무행정 과장급을 모셔요",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "ce3ed058c59f": {
+      "job_id": "job_ce3ed058c59f",
+      "fingerprint": "ce3ed058c59f",
+      "company": "리멤버",
+      "title": "(주)미궁365 채용 | [대장사랑] R&D 팀장 경력직 공고",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "c273056e87c2": {
+      "job_id": "job_c273056e87c2",
+      "fingerprint": "c273056e87c2",
+      "company": "사람인",
+      "title": "(의)인당의료재단 부산혜민요양병원 간호조무사 채용 공고",
+      "status": "패스",
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-31",
