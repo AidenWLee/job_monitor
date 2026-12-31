@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import base64
 import email
 import imaplib
-import re
+import os
 import time
 from datetime import datetime, timedelta
 from email.header import decode_header
@@ -10,9 +11,7 @@ from email.header import decode_header
 from ..config import KST
 from ..models import RawJob
 from ..security import assert_account_allowed, sanitize_external_text
-
-URL_RE = re.compile(r"https?://[^\s\)\]><']+")
-JOB_HINTS = ("채용", "포지션", "제안", "면접", "스마트매칭", "원티드", "사람인", "인크루트", "incruit", "잡레터", "bric", "헤드헌")
+from .email_digest_parser import JOB_EMAIL_HINTS, extract_email_parts, parse_job_email
 
 
 def _decode_str(raw: str) -> str:
@@ -22,21 +21,41 @@ def _decode_str(raw: str) -> str:
     out = []
     for chunk, enc in parts:
         if isinstance(chunk, bytes):
-            out.append(chunk.decode(enc or "utf-8", errors="replace"))
+            try:
+                out.append(chunk.decode(enc or "utf-8", errors="replace"))
+            except LookupError:
+                out.append(chunk.decode("utf-8", errors="replace"))
         else:
             out.append(str(chunk))
     return "".join(out)
 
 
-def _extract_body(msg: email.message.Message) -> str:
-    if msg.is_multipart():
-        for part in msg.walk():
-            if part.get_content_type() == "text/plain":
-                payload = part.get_payload(decode=True)
-                if payload:
-                    return payload.decode(part.get_content_charset() or "utf-8", errors="replace")
-    payload = msg.get_payload(decode=True)
-    return payload.decode(msg.get_content_charset() or "utf-8", errors="replace") if payload else ""
+def encode_imap_utf7(folder: str) -> str:
+    """Encode IMAP mailbox name to Modified UTF-7 (RFC 3501).
+
+    Fixes '&' in folder names like 'C. Job&Headhunt' -> 'C. Job&-Headhunt'
+    and encodes non-ASCII Korean folder names properly.
+    """
+    out: list[str] = []
+    buf: list[str] = []
+
+    def _flush() -> None:
+        if not buf:
+            return
+        utf16 = "".join(buf).encode("utf-16-be")
+        b64 = base64.b64encode(utf16).decode("ascii").rstrip("=").replace("/", ",")
+        out.append(f"&{b64}-")
+        buf.clear()
+
+    for ch in folder:
+        code = ord(ch)
+        if 0x20 <= code <= 0x7E:
+            _flush()
+            out.append("&-" if ch == "&" else ch)
+        else:
+            buf.append(ch)
+    _flush()
+    return "".join(out)
 
 
 def collect_naver_imap(
@@ -44,16 +63,28 @@ def collect_naver_imap(
     app_password: str,
     host: str = "imap.naver.com",
     port: int = 993,
-    folders: tuple[str, ...] = ("C. Job&Headhunt", "INBOX", "Junk"),
-    lookback_days: int = 2,
+    folders: tuple[str, ...] | None = None,
+    lookback_days: int | None = None,
     folder_delay_sec: float = 1.2,
+    max_messages_per_folder: int = 80,
 ) -> list[RawJob]:
-    """네이버 메일 지정 폴더를 순차 조회해 채용/헤드헌팅 메일을 직접 수집한다."""
+    """네이버 메일 지정 폴더를 IMAP Modified UTF-7으로 안전 조회해 HTML/텍스트 채용 공고를 모두 추출한다."""
     if not account or not app_password:
         return []
     assert_account_allowed(account)
 
-    since_str = (datetime.now(KST) - timedelta(days=lookback_days)).strftime("%d-%b-%Y")
+    if folders is None:
+        env_folders = os.getenv("NAVER_JOB_FOLDERS", "").strip()
+        if env_folders:
+            folders = tuple(f.strip() for f in env_folders.split(",") if f.strip())
+        else:
+            folders = ("C. Job&Headhunt", "INBOX", "Junk")
+
+    if lookback_days is None:
+        lookback_days = int(os.getenv("NAVER_LOOKBACK_DAYS", "4"))
+
+    now_kst = datetime.now(KST)
+    since_str = (now_kst - timedelta(days=lookback_days)).strftime("%d-%b-%Y")
     results: list[RawJob] = []
 
     try:
@@ -63,39 +94,54 @@ def collect_naver_imap(
             for idx, folder in enumerate(folders):
                 if idx > 0:
                     time.sleep(folder_delay_sec)
-                status, _ = conn.select(f'"{folder}"', readonly=True)
+                encoded_folder = encode_imap_utf7(folder)
+                status, _ = conn.select(f'"{encoded_folder}"', readonly=True)
                 if status != "OK":
+                    # Fallback to raw folder name in case server expects unencoded ASCII
+                    status, _ = conn.select(f'"{folder}"', readonly=True)
+                if status != "OK":
+                    print(f"[naver_imap] 폴더 열기 실패(건너뜀): {folder}")
                     continue
-                status, data = conn.search(None, f'(SINCE "{since_str}")')
+
+                status, data = conn.uid("search", None, f'(SINCE "{since_str}")')
                 if status != "OK" or not data or not data[0]:
                     continue
-                for msg_num in data[0].split()[-40:]:
-                    st, msg_data = conn.fetch(msg_num, "(RFC822)")
-                    if st != "OK" or not msg_data or not msg_data[0]:
+
+                uids = data[0].split()[-max_messages_per_folder:]
+                for uid in uids:
+                    st, msg_data = conn.uid("fetch", uid, "(BODY.PEEK[])")
+                    if st != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
                         continue
                     msg = email.message_from_bytes(msg_data[0][1])
                     subj = sanitize_external_text(_decode_str(msg.get("Subject", "")))
                     sender = sanitize_external_text(_decode_str(msg.get("From", "")))
-                    body = sanitize_external_text(_extract_body(msg))[:2000]
-                    hay = f"{folder} {subj} {sender}".lower()
-                    if folder != "C. Job&Headhunt" and not any(k in hay for k in JOB_HINTS):
+                    if "suhf.org" in sender.lower():
                         continue
-                    urls = URL_RE.findall(body)
-                    is_hh = folder == "C. Job&Headhunt" or any(k in hay for k in ("제안", "헤드헌", "서치펌", "스마트매칭"))
-                    results.append(
-                        RawJob(
-                            source_channel=f"네이버메일({folder})",
-                            title=subj,
-                            company="" if is_hh else sender,
-                            url=urls[0] if urls else "",
-                            posted_date=datetime.now(KST).strftime("%Y-%m-%d"),
-                            raw_text=f"발신: {sender}\n제목: {subj}\n본문: {body[:1000]}",
-                            is_headhunter=is_hh,
-                            headhunter_firm=sender if is_hh else "",
-                        )
+                    hay = f"{folder} {subj} {sender}".lower()
+                    if folder != "C. Job&Headhunt" and not any(k in hay for k in JOB_EMAIL_HINTS):
+                        continue
+
+                    plain_body, html_body = extract_email_parts(msg)
+                    plain_clean = sanitize_external_text(plain_body)[:4000]
+                    is_hh = folder == "C. Job&Headhunt" or any(
+                        k in hay for k in ("제안", "헤드헌", "서치펌", "스마트매칭", "스카우트")
                     )
+                    parsed_items = parse_job_email(
+                        source_channel=f"네이버메일({folder})",
+                        sender=sender,
+                        subject=subj,
+                        plain_body=plain_clean,
+                        html_body=html_body,
+                        posted_date=now_kst.strftime("%Y-%m-%d"),
+                        is_headhunter_hint=is_hh,
+                        ref_date=now_kst.replace(tzinfo=None),
+                    )
+                    results.extend(parsed_items)
         finally:
-            conn.logout()
+            try:
+                conn.logout()
+            except Exception:
+                pass
     except Exception as exc:
         print(f"[naver_imap] 수집 오류: {exc}")
     return results

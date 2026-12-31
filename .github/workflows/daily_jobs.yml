@@ -47,6 +47,11 @@ jobs:
           WANTED_ENABLED: "true"
           SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
           JOBALIO_ENABLED: "true"
+          DIRECT_BOARD_ENABLED: "true"
+          NAVER_LOOKBACK_DAYS: "4"
+          GMAIL_LOOKBACK_DAYS: "4"
+          NAVER_SEARCH_CLIENT_ID: ${{ secrets.NAVER_SEARCH_CLIENT_ID }}
+          NAVER_SEARCH_CLIENT_SECRET: ${{ secrets.NAVER_SEARCH_CLIENT_SECRET }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
           GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}

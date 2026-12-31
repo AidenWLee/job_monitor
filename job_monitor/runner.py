@@ -19,6 +19,7 @@ from .collectors.naver_imap_collector import collect_naver_imap
 from .collectors.saramin_collector import collect_saramin_jobs
 from .collectors.search_collector import collect_site_search_jobs
 from .collectors.wanted_collector import collect_wanted_jobs
+from .collectors.direct_board_collector import collect_direct_board_jobs
 from .config import KST, MonitorConfig
 from .dashboard_builder import build_dashboard
 from .gemini_analyzer import analyze_job_with_gemini
@@ -94,7 +95,7 @@ def run_daily(cfg: MonitorConfig, force_reanalyze: bool = False) -> None:
             github_token=cfg.mail_queue_github_token,
         ),
     )
-    if cfg.naver_imap_enabled:
+    if cfg.naver_imap_enabled or (cfg.naver_account and cfg.naver_app_password):
         _safe_collect(
             "네이버메일",
             lambda: collect_naver_imap(
@@ -104,7 +105,7 @@ def run_daily(cfg: MonitorConfig, force_reanalyze: bool = False) -> None:
                 port=cfg.naver_imap_port,
             ),
         )
-    if cfg.gmail_direct_enabled:
+    if cfg.gmail_direct_enabled or (cfg.gmail_client_id and cfg.gmail_client_secret and cfg.gmail_refresh_token):
         _safe_collect(
             "Gmail",
             lambda: collect_gmail_jobs(
@@ -120,6 +121,7 @@ def run_daily(cfg: MonitorConfig, force_reanalyze: bool = False) -> None:
         _safe_collect("사람인", lambda: collect_saramin_jobs(cfg.saramin_api_key))
     if cfg.jobalio_enabled:
         _safe_collect("잡알리오", collect_jobalio_jobs)
+    _safe_collect("공개게시판직접조회", collect_direct_board_jobs)
     _safe_collect(
         "채용사이트검색",
         lambda: collect_site_search_jobs(cfg.serper_api_key, cfg.google_cse_api_key, cfg.google_cse_cx),
