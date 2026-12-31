@@ -1,4 +1,15 @@
 {
-  "updated_at_kst": "2026-12-31 13:00 KST",
-  "pending": []
+  "updated_at_kst": "2026-12-31 (Mobile Sync)",
+  "pending": [
+    {
+      "company_name": "커리어플랜 (서치펌/헤드헌팅 공고)",
+      "position_title": "[디지털 헬스케어] 정부 R&D 과제 기획·수행",
+      "requested_at": "2026-12-31"
+    },
+    {
+      "company_name": "United States Pharmacopeial Convention (USP)",
+      "position_title": "Business Development Manager, Seoul",
+      "requested_at": "2026-12-31"
+    }
+  ]
 }
