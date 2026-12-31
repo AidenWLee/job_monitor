@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-31 16:37 KST",
+  "updated_at_kst": "2027-01-01 (Mobile Sync)",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -1451,6 +1451,116 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2026-12-31",
+      "applied_at": ""
+    },
+    "71f23f257047": {
+      "job_id": "job_71f23f257047",
+      "fingerprint": "71f23f257047",
+      "company": "(주)리서치멘토",
+      "title": "[리서치멘토] 학술연구팀 팀장 신규 채용",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "e66abd9f52a5": {
+      "job_id": "job_e66abd9f52a5",
+      "fingerprint": "e66abd9f52a5",
+      "company": "(주)비비파트너스",
+      "title": "의료기기사의 해외 사업개발 전략 BD GTM",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "0ff38fc0936e": {
+      "job_id": "job_0ff38fc0936e",
+      "fingerprint": "0ff38fc0936e",
+      "company": "반석써치(주)",
+      "title": "[사업개발]대기업제약바이오(판교)",
+      "status": "관심",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "a1fb9e2a11a8": {
+      "job_id": "job_a1fb9e2a11a8",
+      "fingerprint": "a1fb9e2a11a8",
+      "company": "주식회사 더스크랙 (dusk그룹)",
+      "title": "[dusk그룹] HR 담당자",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "c65c7ca499fb": {
+      "job_id": "job_c65c7ca499fb",
+      "fingerprint": "c65c7ca499fb",
+      "company": "주식회사 더 스윙",
+      "title": "[Global] HR Manager",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "1d8d20edff98": {
+      "job_id": "job_1d8d20edff98",
+      "fingerprint": "1d8d20edff98",
+      "company": "에스케이바이오팜(주)",
+      "title": "Senior Data Engineer 구성원 영입",
+      "status": "관심",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "984be75f28cb": {
+      "job_id": "job_984be75f28cb",
+      "fingerprint": "984be75f28cb",
+      "company": "버슘머트리얼즈에스피씨코리아(유)",
+      "title": "[머크] Senior Application Engineer (반도체 장비, 9년 이상)",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "57e642d581e0": {
+      "job_id": "job_57e642d581e0",
+      "fingerprint": "57e642d581e0",
+      "company": "(주)리소리우스",
+      "title": "Product Owner (PO)",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "c709d1f73947": {
+      "job_id": "job_c709d1f73947",
+      "fingerprint": "c709d1f73947",
+      "company": "SK하이퍼",
+      "title": "급여 및 복리후생 담당자 채용 (계약직)",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "4f1ef4ece121": {
+      "job_id": "job_4f1ef4ece121",
+      "fingerprint": "4f1ef4ece121",
+      "company": "피플앤피플",
+      "title": "[피플앤피플] 헤드헌터(Executive Search Consultant) 채용 공고",
+      "status": "패스",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
       "applied_at": ""
     }
   }
