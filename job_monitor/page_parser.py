@@ -32,7 +32,16 @@ CLOSED_MARKERS = (
 CLUE_KEYWORDS = (
     "기업정보",
     "회사주소",
+    "회사위치",
+    "기업위치",
     "근무지",
+    "근무지역",
+    "근무위치",
+    "근무장소",
+    "인근지하철",
+    "인근전철",
+    "사업장",
+    "본사",
     "주소",
     "매출액",
     "사원수",
@@ -50,6 +59,11 @@ CLUE_KEYWORDS = (
     "고용형태",
     "마감일",
     "접수기간",
+)
+
+ADDR_HINT_RE = re.compile(
+    r"(?:서울(?:특별시|시)?|경기(?:도)?|인천(?:광역시|시)?|부산|대전|대구|광주|세종|충북|충남|전북|전남|경북|경남|강원|제주)"
+    r"[^\n]{0,28}(?:구|시|군|동|로|길|역|판교|송도|마곡|광교|오송)"
 )
 
 DEADLINE_PATTERNS = (
@@ -74,17 +88,20 @@ def parse_job_html(html: str, today_str: str | None = None) -> dict:
 
     clue_lines: list[str] = []
     seen_clues: set[str] = set()
-    for idx, line in enumerate(lines):
-        if any(kw in line for kw in CLUE_KEYWORDS):
+    # 하단 근무지/기업정보가 앞쪽 키워드에 밀리지 않도록 역순(하단 우선) + 정순 결합
+    for idx in range(len(lines) - 1, -1, -1):
+        line = lines[idx]
+        if any(kw in line for kw in CLUE_KEYWORDS) or ADDR_HINT_RE.search(line):
             window = " | ".join(lines[idx : idx + 2])[:180]
             if window not in seen_clues:
                 seen_clues.add(window)
                 clue_lines.append(window)
-            if len(clue_lines) >= 20:
+            if len(clue_lines) >= 26:
                 break
+    clue_lines.reverse()
 
     body_text = "\n".join(lines)[:4500]
-    clues_text = "\n".join(clue_lines)[:1800]
+    clues_text = "\n".join(clue_lines)[:2200]
     low_text = body_text.lower()
 
     for marker in CLOSED_MARKERS:

@@ -137,12 +137,23 @@
 
       <!-- 공고 리스트 -->
       <section id="jobListSection" class="space-y-2.5">
-        <div class="flex items-center justify-between text-xs text-slate-500">
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
           <span id="listSummary">공고 0건</span>
-          <label class="flex items-center gap-1 cursor-pointer select-none">
-            <input id="showPassedChk" type="checkbox" onchange="render()" class="rounded border-slate-300" />
-            <span>패스·마감 보기</span>
-          </label>
+          <div class="flex items-center gap-2.5">
+            <button id="bulkToggleBtn" type="button" onclick="toggleBulkMode()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">☑ 일괄 패스</button>
+            <label class="flex items-center gap-1 cursor-pointer select-none">
+              <input id="showPassedChk" type="checkbox" onchange="render()" class="rounded border-slate-300" />
+              <span>패스·마감 보기</span>
+            </label>
+          </div>
+        </div>
+        <!-- 일괄 선택 도우미 바 -->
+        <div id="bulkSelectBar" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="selectAllFilteredForBulk()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white hover:bg-rose-700">현재 필터 전체 선택</button>
+            <button type="button" onclick="clearBulkSelection()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100">선택 해제</button>
+          </div>
+          <span class="text-[11px] text-rose-800">관심·지원예정·지원함은 자동 제외</span>
         </div>
         <div id="jobList" class="space-y-3"></div>
       </section>
@@ -238,6 +249,26 @@
     </div>
   </div>
 
+  <!-- 일괄 패스 하단 실행 바 -->
+  <div id="bulkActionBar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur text-white border-t border-slate-700 shadow-2xl">
+    <div class="max-w-3xl mx-auto px-3.5 py-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold">선택 <span id="bulkSelectedCount" class="text-rose-400">0</span>건 · 패스 사유 선택</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleBulkMode(false)" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-semibold">취소</button>
+          <button id="bulkExecuteBtn" type="button" onclick="executeBulkPass()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold disabled:opacity-40">일괄 패스</button>
+        </div>
+      </div>
+      <div id="bulkReasonPills" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- 일괄 패스 되돌리기 배너 -->
+  <div id="bulkUndoBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl flex items-center gap-3 max-w-[92vw]">
+    <span id="bulkUndoText">일괄 패스 완료</span>
+    <button type="button" onclick="undoLastBulkPass()" class="shrink-0 font-bold text-amber-300 hover:text-amber-200 underline">되돌리기</button>
+  </div>
+
   <!-- 토스트 알림 -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg max-w-[90vw] text-center"></div>
 
@@ -258,6 +289,11 @@
     let NEW_ONLY = false;
     let ACTIVE_BOARD = "jobs";
     let HAS_DIRTY = false;
+    let BULK_MODE = false;
+    let BULK_SELECTED = new Set();
+    let BULK_REASON = "직무무관";
+    let LAST_FILTERED_JOBS = [];
+    let LAST_BULK_SNAPSHOT = null;
 
     function normStatus(st) {
       if (st === "지원완료") return "지원함";
@@ -640,10 +676,22 @@
         ? `<div class="text-[10px] text-slate-500">세부점수: 직무 ${job.score_role || 0}/40 · 경로 ${job.score_career || 0}/25 · 직급 ${job.score_level || 0}/20 · 조건 ${job.score_condition || 0}/15</div>`
         : "";
 
+      const hasInferred = job.inferred_client && !job.inferred_client.includes("미특정");
+      const locBase = job.location || "미확인";
+      const locLabel = hasInferred ? `${locBase} (${job.inferred_client} 예상)` : locBase;
+      const isBulkChecked = BULK_MODE && !isPinnedCard && BULK_SELECTED.has(job.fingerprint);
+      const bulkCheckboxHtml = (BULK_MODE && !isPinnedCard)
+        ? `<label class="shrink-0 pt-0.5 cursor-pointer flex items-center" title="일괄 패스 대상 선택">
+             <input type="checkbox" ${isBulkChecked ? "checked" : ""} onchange="toggleBulkItem('${job.fingerprint}')" class="w-4 h-4 accent-rose-600 rounded border-slate-300 cursor-pointer" />
+           </label>`
+        : "";
+
       return `
-        <article class="bg-white rounded-xl p-3.5 border ${isPinnedCard ? "border-amber-300 ring-1 ring-amber-100" : "border-slate-200"} shadow-xs space-y-2.5">
+        <article class="bg-white rounded-xl p-3.5 border ${isBulkChecked ? "border-rose-400 ring-2 ring-rose-200 bg-rose-50/20" : (isPinnedCard ? "border-amber-300 ring-1 ring-amber-100" : "border-slate-200")} shadow-xs space-y-2.5">
           <div class="flex items-start justify-between gap-2">
-            <div class="space-y-1 min-w-0">
+            <div class="flex items-start gap-2 min-w-0">
+              ${bulkCheckboxHtml}
+              <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${tierColors[job.fit_tier] || tierColors["중"]}">적합도 ${esc(job.fit_tier)} (${job.fit_score}점)</span>
                 ${qualBadge(job.qualification_met)}
@@ -655,6 +703,7 @@
               <h3 class="text-sm font-bold text-slate-900 leading-snug">
                 ${job.url ? `<a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" class="hover:underline text-slate-900">${esc(job.title)} ↗</a>` : esc(job.title)}
               </h3>
+              </div>
             </div>
             <div class="shrink-0 flex flex-col items-end gap-1">
               ${dDayBadge(job.deadline)}
@@ -664,7 +713,7 @@
 
           <!-- 핵심 메타 정보 -->
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">📍 ${esc(job.location || "미확인")}</span>
+            <span class="px-2 py-0.5 rounded-md ${hasInferred ? "bg-violet-50 text-violet-900 border border-violet-200 font-semibold" : "bg-slate-100 text-slate-700"}">📍 ${esc(locLabel)}</span>
             <span class="px-2 py-0.5 rounded-md ${job.is_contract ? "bg-rose-50 text-rose-700 font-semibold" : "bg-slate-100 text-slate-700"}">💼 ${esc(job.employment_type || "미확인")}</span>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">🎖️ 직급: ${esc(job.position_level || "미확인")}</span>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">💰 공고연봉: ${esc(job.salary_info || "미확인")}</span>
@@ -782,6 +831,7 @@
       });
 
       const sorted = sortJobs(filtered);
+      LAST_FILTERED_JOBS = sorted;
       document.getElementById("statTotal").textContent = liveJobs.length;
       document.getElementById("statNew").textContent = liveJobs.filter(j => j.is_new_today).length;
       document.getElementById("statHigh").textContent = liveJobs.filter(j => j.fit_tier === "상").length;
@@ -796,6 +846,113 @@
       } else {
         listEl.innerHTML = sorted.map(j => renderCard(j, false)).join("");
       }
+      renderBulkBar();
+    }
+
+    function toggleBulkMode(forceState) {
+      BULK_MODE = typeof forceState === "boolean" ? forceState : !BULK_MODE;
+      if (!BULK_MODE) BULK_SELECTED.clear();
+      const btn = document.getElementById("bulkToggleBtn");
+      if (btn) {
+        btn.className = BULK_MODE
+          ? "text-[11px] font-bold px-2.5 py-1 rounded-lg border border-rose-500 bg-rose-600 text-white transition"
+          : "text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition";
+        btn.textContent = BULK_MODE ? "✕ 일괄 종료" : "☑ 일괄 패스";
+      }
+      document.getElementById("bulkSelectBar")?.classList.toggle("hidden", !BULK_MODE);
+      render();
+    }
+
+    function toggleBulkItem(fp) {
+      if (BULK_SELECTED.has(fp)) BULK_SELECTED.delete(fp);
+      else BULK_SELECTED.add(fp);
+      render();
+    }
+
+    function selectAllFilteredForBulk() {
+      let added = 0;
+      LAST_FILTERED_JOBS.forEach(j => {
+        const st = getEntry(j).status;
+        if (PINNED_SET.has(st) || st === "패스" || st === "마감") return;
+        if (!BULK_SELECTED.has(j.fingerprint)) {
+          BULK_SELECTED.add(j.fingerprint);
+          added += 1;
+        }
+      });
+      render();
+      showToast(`현재 필터 공고 중 ${BULK_SELECTED.size}건 선택됨 (관심 공고 제외)`);
+    }
+
+    function clearBulkSelection() {
+      BULK_SELECTED.clear();
+      render();
+    }
+
+    function setBulkReason(reason) {
+      BULK_REASON = reason;
+      renderBulkBar();
+    }
+
+    function renderBulkBar() {
+      const bar = document.getElementById("bulkActionBar");
+      if (!bar) return;
+      bar.classList.toggle("hidden", !BULK_MODE);
+      document.body.style.paddingBottom = BULK_MODE ? "128px" : "";
+      if (!BULK_MODE) return;
+      const cnt = BULK_SELECTED.size;
+      document.getElementById("bulkSelectedCount").textContent = cnt;
+      const execBtn = document.getElementById("bulkExecuteBtn");
+      execBtn.disabled = cnt === 0;
+      execBtn.textContent = cnt > 0 ? `${cnt}건 일괄 패스` : "일괄 패스";
+      document.getElementById("bulkReasonPills").innerHTML = PASS_REASONS.map(r =>
+        `<button type="button" onclick="setBulkReason('${r}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full border transition ${BULK_REASON === r ? "bg-rose-500 border-rose-400 text-white" : "bg-slate-800 border-slate-600 text-slate-200 hover:bg-slate-700"}">${r}</button>`
+      ).join("");
+    }
+
+    function executeBulkPass() {
+      if (BULK_SELECTED.size === 0) return;
+      const targets = Array.from(BULK_SELECTED);
+      const snapshot = [];
+      const today = todayKST();
+      targets.forEach(fp => {
+        const job = JOBS.find(j => j.fingerprint === fp);
+        if (!job) return;
+        snapshot.push({ fp, prev: LEDGER[fp] ? { ...LEDGER[fp] } : null });
+        const entry = getEntry(job);
+        entry.status = "패스";
+        entry.pass_reason = BULK_REASON;
+        entry.status_updated_at = today;
+        LEDGER[fp] = entry;
+      });
+      LAST_BULK_SNAPSHOT = snapshot;
+      const count = snapshot.length;
+      const reason = BULK_REASON;
+      persistLocal();
+      toggleBulkMode(false);
+      showBulkUndo(`${count}건 '${reason}'으로 일괄 패스됨 (상단 GitHub 저장 필요)`);
+    }
+
+    function showBulkUndo(msg) {
+      const bar = document.getElementById("bulkUndoBar");
+      if (!bar) return;
+      document.getElementById("bulkUndoText").textContent = msg;
+      bar.classList.remove("hidden");
+      clearTimeout(window.__undoTimer);
+      window.__undoTimer = setTimeout(() => bar.classList.add("hidden"), 10000);
+    }
+
+    function undoLastBulkPass() {
+      if (!LAST_BULK_SNAPSHOT || LAST_BULK_SNAPSHOT.length === 0) return;
+      const count = LAST_BULK_SNAPSHOT.length;
+      LAST_BULK_SNAPSHOT.forEach(({ fp, prev }) => {
+        if (prev) LEDGER[fp] = prev;
+        else delete LEDGER[fp];
+      });
+      LAST_BULK_SNAPSHOT = null;
+      document.getElementById("bulkUndoBar")?.classList.add("hidden");
+      persistLocal();
+      render();
+      showToast(`일괄 패스 ${count}건을 되돌렸습니다.`);
     }
 
     function renderSalarySourcesHtml(c) {
