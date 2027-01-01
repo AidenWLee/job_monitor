@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 (Mobile Sync)",
+  "updated_at_kst": "2027-01-01 13:03 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -3449,7 +3449,7 @@
       "fingerprint": "883259d4cab8",
       "company": "의료법인석경의료재단 (센트럴요양병원)",
       "title": "사회복지사(원무겸임) 직원 채용",
-      "status": "패스",
+      "status": "마감",
       "pass_reason": "처우·시기",
       "memo": "",
       "status_updated_at": "2027-01-01",
@@ -3517,6 +3517,171 @@
       "title": "공공기관 업계 평균연봉 순위 정보",
       "status": "패스",
       "pass_reason": "처우·시기",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_55f989e6c242": {
+      "job_id": "job_55f989e6c242",
+      "fingerprint": "55f989e6c242",
+      "company": "잡코리아",
+      "title": "대한암학회 채용 - 학술대회 운영 및 사무행정 (영어필수)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_fa4a4058aa2f": {
+      "job_id": "job_fa4a4058aa2f",
+      "fingerprint": "fa4a4058aa2f",
+      "company": "미확인",
+      "title": "[코스닥 상장기업] 의료기기 연구기획 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_d54d4e445905": {
+      "job_id": "job_d54d4e445905",
+      "fingerprint": "d54d4e445905",
+      "company": "사이키바이오텍",
+      "title": "기업부설연구소 R&D 정규직 모집 (생명공학 분야)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_beb26c26ef30": {
+      "job_id": "job_beb26c26ef30",
+      "fingerprint": "beb26c26ef30",
+      "company": "㈜인사이드 (원청: 에프레디아/Epredia 추정)",
+      "title": "[연봉 4,000만 / 신입가능] 글로벌 의료기기 Epredia 학술지원",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_4e58b71fa199": {
+      "job_id": "job_4e58b71fa199",
+      "fingerprint": "4e58b71fa199",
+      "company": "모모스커피(주)",
+      "title": "제품 연구개발(R&D) 경력직 공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_7204b6316573": {
+      "job_id": "job_7204b6316573",
+      "fingerprint": "7204b6316573",
+      "company": "두원알에프주식회사",
+      "title": "두원알에프주식회사 2027년 전기 분야 연구지원 경험형 인턴채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_eab40163251d": {
+      "job_id": "job_eab40163251d",
+      "fingerprint": "eab40163251d",
+      "company": "SK그룹",
+      "title": "AI 기반 차세대 통신 BSS/OSS(NOVA) 응용개발 분야 전문가 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_2ce0bfe108ed": {
+      "job_id": "job_2ce0bfe108ed",
+      "fingerprint": "2ce0bfe108ed",
+      "company": "SK그룹",
+      "title": "제조AI Data팀을 소개합니다.",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_2261b40a4c3c": {
+      "job_id": "job_2261b40a4c3c",
+      "fingerprint": "2261b40a4c3c",
+      "company": "삼성문화재단 (삼성그룹)",
+      "title": "경력사원 채용(소장품관리 및 전시행정)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_c98220c8c7ba": {
+      "job_id": "job_c98220c8c7ba",
+      "fingerprint": "c98220c8c7ba",
+      "company": "삼성SDI",
+      "title": "삼성SDI R&D분야 외국인 경력사원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_1ba9f03ef101": {
+      "job_id": "job_1ba9f03ef101",
+      "fingerprint": "1ba9f03ef101",
+      "company": "인크루트",
+      "title": "한국의약품안전관리원 2027년 1차 직원 채용 공고(정규직)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_60c3e8a425c4": {
+      "job_id": "job_60c3e8a425c4",
+      "fingerprint": "60c3e8a425c4",
+      "company": "삼성전자",
+      "title": "삼성전자 DS부문 R&D분야 외국인 경력사원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_57b608b64164": {
+      "job_id": "job_57b608b64164",
+      "fingerprint": "57b608b64164",
+      "company": "삼성전자",
+      "title": "26.11월 소형사업부(기흥/천안) 5급 단기계약직 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_24015b2fa2e9": {
+      "job_id": "job_24015b2fa2e9",
+      "fingerprint": "24015b2fa2e9",
+      "company": "(주)유한양행",
+      "title": "2026년도 (주)유한양행 경력 사원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "job_292297345367": {
+      "job_id": "job_292297345367",
+      "fingerprint": "292297345367",
+      "company": "(주)유한양행",
+      "title": "2026년도 (주)유한양행 계약직 사원 채용",
+      "status": "마감",
+      "pass_reason": "",
       "memo": "",
       "status_updated_at": "2027-01-01",
       "applied_at": ""
