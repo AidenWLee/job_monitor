@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-02 (Mobile Sync)",
+  "updated_at_kst": "2027-01-02 12:42 KST",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -3262,10 +3262,10 @@
       "fingerprint": "4af3926372c2",
       "company": "(주)다솜인터내셔널",
       "title": "[온라인유통사] 식품MD 경력사원 모집",
-      "status": "패스",
+      "status": "마감",
       "pass_reason": "처우·시기",
       "memo": "",
-      "status_updated_at": "2027-01-01",
+      "status_updated_at": "2027-01-02",
       "applied_at": ""
     },
     "13015e015d2a": {
@@ -3692,6 +3692,116 @@
       "company": "SK바이오팜",
       "title": "채용 담당자 경력 구성원 영입",
       "status": "지원예정",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_ba7f201e9a65": {
+      "job_id": "job_ba7f201e9a65",
+      "fingerprint": "ba7f201e9a65",
+      "company": "프로바랩스㈜",
+      "title": "기업부설연구소 정규직 선임연구원 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_f0ef220de3c7": {
+      "job_id": "job_f0ef220de3c7",
+      "fingerprint": "f0ef220de3c7",
+      "company": "재단법인 충남연구원",
+      "title": "2026년 제7회 직원 공개채용 재공고",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_5d0b96bb821f": {
+      "job_id": "job_5d0b96bb821f",
+      "fingerprint": "5d0b96bb821f",
+      "company": "미확인",
+      "title": "송도/주차가능/아워홈소속/삼성바이오로직스 구내식당 영양사보조 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_f01c43e36303": {
+      "job_id": "job_f01c43e36303",
+      "fingerprint": "f01c43e36303",
+      "company": "미확인",
+      "title": "[캐럿글로벌] HRD 교육 컨설턴트 (동탄 근무)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_2b69ed5ba8d6": {
+      "job_id": "job_2b69ed5ba8d6",
+      "fingerprint": "2b69ed5ba8d6",
+      "company": "삼성그룹",
+      "title": "경력사원 채용(대외협력, 홍보)",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_21bc1033c73a": {
+      "job_id": "job_21bc1033c73a",
+      "fingerprint": "21bc1033c73a",
+      "company": "삼성그룹",
+      "title": "24.1월 중대형전지사업부 울산사업장 단기계약직 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_041fc0ac69a1": {
+      "job_id": "job_041fc0ac69a1",
+      "fingerprint": "041fc0ac69a1",
+      "company": "인크루트",
+      "title": "의료법인석경의료재단 채용 : 경기 시흥 정왕동 센트럴요양 ...",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_15410aed42d9": {
+      "job_id": "job_15410aed42d9",
+      "fingerprint": "15410aed42d9",
+      "company": "인크루트",
+      "title": "코오롱생명과학 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_4dbd99e097c1": {
+      "job_id": "job_4dbd99e097c1",
+      "fingerprint": "4dbd99e097c1",
+      "company": "비전바이오켐",
+      "title": "식품소재 Application 개발(경력) - 비전바이오켐 채용",
+      "status": "마감",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
+      "applied_at": ""
+    },
+    "job_98f5498729ba": {
+      "job_id": "job_98f5498729ba",
+      "fingerprint": "98f5498729ba",
+      "company": "청우특허법률사무소",
+      "title": "기업정보 조회 페이지 (채용 공고 아님)",
+      "status": "마감",
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2027-01-02",

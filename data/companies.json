@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2026-12-31 17:48 KST",
+  "updated_at_kst": "2027-01-02 13:30 KST",
   "companies": {
     "unitedstatespharmacopeialconventionusp": {
       "company_key": "unitedstatespharmacopeialconventionusp",
@@ -173,6 +173,23 @@
       "salary_divergence_note": "",
       "expected_10y_salary": "약 8,500만 원 ~ 1억 1,000만 원 (추정)",
       "expected_10y_min": 8500
+    },
+    "커리어플랜서치펌헤드헌팅공고": {
+      "company_key": "커리어플랜서치펌헤드헌팅공고",
+      "company_name": "커리어플랜 (서치펌/헤드헌팅 공고)",
+      "updated_at": "2027-01-02",
+      "overview": "미확인",
+      "reputation": "미확인",
+      "avg_salary": "미확인",
+      "avg_salary_source": "미확인",
+      "expected_8y_salary": "미확인",
+      "salary_confidence": "미확인",
+      "position_memo": "정부 R&D 과제 기획 및 수행 관련 구체적인 기업 정보와 처우 조건이 공개되어 있지 않으므로 면접 과정에서 고용 형태와 과제 수주 실적에 따른 인센티브 구조를 면밀히 확인해야 합니다.",
+      "expected_8y_min": 0,
+      "salary_sources": [],
+      "salary_divergence_note": "",
+      "expected_10y_salary": "미확인",
+      "expected_10y_min": 0
     }
   }
 }
