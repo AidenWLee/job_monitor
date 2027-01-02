@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 13:03 KST",
+  "updated_at_kst": "2027-01-02 (Mobile Sync)",
   "entries": {
     "job_3758b79beee9": {
       "job_id": "job_3758b79beee9",
@@ -3449,7 +3449,7 @@
       "fingerprint": "883259d4cab8",
       "company": "의료법인석경의료재단 (센트럴요양병원)",
       "title": "사회복지사(원무겸임) 직원 채용",
-      "status": "마감",
+      "status": "패스",
       "pass_reason": "처우·시기",
       "memo": "",
       "status_updated_at": "2027-01-01",
@@ -3684,6 +3684,17 @@
       "pass_reason": "",
       "memo": "",
       "status_updated_at": "2027-01-01",
+      "applied_at": ""
+    },
+    "93f622b08088": {
+      "job_id": "job_93f622b08088",
+      "fingerprint": "93f622b08088",
+      "company": "SK바이오팜",
+      "title": "채용 담당자 경력 구성원 영입",
+      "status": "지원예정",
+      "pass_reason": "",
+      "memo": "",
+      "status_updated_at": "2027-01-02",
       "applied_at": ""
     }
   }
