@@ -1,11 +1,10 @@
 {
-  "updated_at_kst": "2027-01-01 13:48 KST",
+  "updated_at_kst": "2027-01-02 (Mobile Sync)",
   "pending": [
     {
       "company_name": "커리어플랜 (서치펌/헤드헌팅 공고)",
       "position_title": "[디지털 헬스케어] 정부 R&D 과제 기획·수행",
-      "requested_at": "2026-12-31",
-      "last_error": "ClientError"
+      "requested_at": "2026-12-31"
     }
   ]
 }
